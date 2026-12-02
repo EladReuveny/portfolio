@@ -1,4 +1,7 @@
+import { Copyright } from "lucide-react";
 import SocialLinks from "./SocialLinks";
+
+const currentDate = new Date().getFullYear();
 
 type FooterProps = {};
 
@@ -8,8 +11,8 @@ const Footer = ({}: FooterProps) => {
       <SocialLinks />
 
       <code>
-        Created by Elad Reuveny | <i className="fa-regular fa-copyright"></i>{" "}
-        {new Date().getFullYear()} All Rights Reserved
+        Created by Elad Reuveny | <Copyright className="inline w-4 h-4" /> {currentDate} All Rights
+        Reserved
       </code>
     </footer>
   );

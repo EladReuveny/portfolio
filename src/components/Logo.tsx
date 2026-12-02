@@ -1,8 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link } from "@tanstack/react-router";
 
-type LogoProps = {};
-
-const Logo = ({}: LogoProps) => {
+const Logo = () => {
   return (
     <Link
       to="/"

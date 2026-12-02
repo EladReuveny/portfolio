@@ -1,3 +1,4 @@
+import { Code, ExternalLink, Server } from "lucide-react";
 import { motion } from "motion/react";
 import type { Project } from "../types/Project";
 
@@ -15,25 +16,16 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
       }}
       className="relative group py-6 px-4 text-center bg-(--text-color)/10 rounded-lg shadow-2xl"
     >
-      <span className="absolute top-2 right-2 text-sm text-(--text-color)/60">
-        #{index + 1}
-      </span>
-      <h2 className="font-bold text-2xl text-(--primary-color)">
-        {project.title}
-      </h2>
+      <span className="absolute top-2 right-2 text-sm text-(--text-color)/60">#{index + 1}</span>
+      <h2 className="font-bold text-2xl text-(--primary-color)">{project.title}</h2>
       <p className="text-(--text-color)/60">{project.description}</p>
       <div className="space-y-4 mt-2">
         {project.technologies.frontend && (
           <div className="flex flex-col items-center gap-1">
-            <h3 className="font-bold text-xl text-(--primary-color)">
-              Frontend
-            </h3>
+            <h3 className="font-bold text-xl text-(--primary-color)">Frontend</h3>
             <div className="mt-1.5 flex flex-wrap items-center justify-center gap-5">
               {project.technologies.frontend?.map((tech, i) => (
-                <div
-                  key={`frontend-tech-${i}`}
-                  className="flex flex-col items-center gap-2"
-                >
+                <div key={`frontend-tech-${i}`} className="flex flex-col items-center gap-2">
                   {tech.logo}
                   <span className="text-sm">{tech.name}</span>
                 </div>
@@ -44,15 +36,10 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
         {project.technologies.backend && (
           <div className="flex flex-col items-center gap-1">
-            <h3 className="font-bold text-xl text-(--primary-color)">
-              Backend
-            </h3>
+            <h3 className="font-bold text-xl text-(--primary-color)">Backend</h3>
             <div className="mt-1.5 flex flex-wrap items-center gap-5">
               {project.technologies.backend?.map((tech, i) => (
-                <div
-                  key={`backend-tech-${i}`}
-                  className="flex flex-col items-center gap-2"
-                >
+                <div key={`backend-tech-${i}`} className="flex flex-col items-center gap-2">
                   {tech.logo}
                   <span className="text-sm">{tech.name}</span>
                 </div>
@@ -70,7 +57,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             title="Backend Source Code"
             className="text-2xl hover:-translate-y-1 hover:scale-105"
           >
-            <i className="fas fa-server"></i>
+            <Server className="w-6 h-6" />
           </a>
         )}
         {project.sourceCode.frontend && (
@@ -80,7 +67,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             title="Frontend Source Code"
             className="text-2xl hover:-translate-y-1 hover:scale-105"
           >
-            <i className="fas fa-code"></i>
+            <Code className="w-6 h-6" />
           </a>
         )}
         {project.liveDemo && (
@@ -90,7 +77,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             title="Live Demo"
             className="text-2xl hover:-translate-y-1 hover:scale-105"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square"></i>
+            <ExternalLink className="w-6 h-6" />
           </a>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { CircleCheck } from "lucide-react";
 import { motion } from "motion/react";
 import type { JSX } from "react";
 
@@ -27,7 +28,7 @@ const ServiceCard = ({ service }: ServiceCardProps) => {
       <ul className="text-start space-y-2">
         {service.items.map((item, i) => (
           <li key={`service-item-${i}`}>
-            <i className="fa-regular fa-circle-check text-xl text-(--text-color) mr-2"></i>
+            <CircleCheck className="inline w-5 h-5 text-(--text-color) mr-2" />
             {item}
           </li>
         ))}

@@ -1,7 +1,9 @@
 import { useForm } from "@tanstack/react-form";
+import { createFileRoute } from "@tanstack/react-router";
+import { Mail, Send } from "lucide-react";
 import { motion } from "motion/react";
 import z from "zod";
-import FormInputField from "../components/FormInputField";
+import FormInputField from "../../components/FormInputField";
 
 const contactSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -10,9 +12,11 @@ const contactSchema = z.object({
   message: z.string().min(1, "Message is required"),
 });
 
-type ContactProps = {};
+export const Route = createFileRoute("/contact/")({
+  component: ContactPage,
+});
 
-const Contact = ({}: ContactProps) => {
+function ContactPage() {
   const form = useForm({
     defaultValues: {
       name: "",
@@ -29,13 +33,13 @@ const Contact = ({}: ContactProps) => {
 
       const subject = `Portfolio - Contact from ${value.name}`;
       const body = `
-    Name: ${value.name}
-    Email: ${value.email}
-    Phone: ${value.phone}
-    
-    Message:
-    ${value.message}
-    `;
+      Name: ${value.name}
+      Email: ${value.email}
+      Phone: ${value.phone}
+      
+      Message:
+      ${value.message}
+      `;
 
       const mailtoLink = `mailto:${myEmail}?subject=${encodeURIComponent(
         subject,
@@ -54,20 +58,19 @@ const Contact = ({}: ContactProps) => {
     >
       <header>
         <h1 className="text-4xl font-bold text-center py-2 border-y-2 border-(--primary-color)">
-          <i className="fa-solid fa-envelope mr-2"></i> Contact
+          <Mail className="inline size-8 mr-2" /> Contact
         </h1>
       </header>
 
       <main className="mt-5">
         <p className="text-(--text-color)/60 text-center mb-4">
-          If you'd like to discuss a project, or have a question, feel free to
-          reach out!
+          If you'd like to discuss a project, or have a question, feel free to reach out!
         </p>
 
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            form.handleSubmit();
+            void form.handleSubmit();
           }}
           className="flex flex-col items-center gap-4"
         >
@@ -85,23 +88,13 @@ const Contact = ({}: ContactProps) => {
 
           <form.Field name="email">
             {(field) => (
-              <FormInputField
-                field={field}
-                type="email"
-                label="Email"
-                autoComplete="email"
-              />
+              <FormInputField field={field} type="email" label="Email" autoComplete="email" />
             )}
           </form.Field>
 
           <form.Field name="phone">
             {(field) => (
-              <FormInputField
-                field={field}
-                type="tel"
-                label="Phone"
-                autoComplete="phone"
-              />
+              <FormInputField field={field} type="tel" label="Phone" autoComplete="phone" />
             )}
           </form.Field>
 
@@ -122,29 +115,23 @@ const Contact = ({}: ContactProps) => {
                     Message <span className="text-red-500">*</span>
                   </label>
                 </div>
-                {field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0 && (
-                    <em className="text-red-500 text-sm">
-                      {field.state.meta.errors
-                        .map((err) => err?.message)
-                        .join(", ")}
-                    </em>
-                  )}
+                {field.state.meta.isTouched && field.state.meta.errors.length > 0 && (
+                  <em className="text-red-500 text-sm">
+                    {field.state.meta.errors.map((err) => err?.message).join(", ")}
+                  </em>
+                )}
               </div>
             )}
           </form.Field>
 
-          <form.Subscribe
-            selector={(state) => [state.canSubmit, state.isSubmitting]}
-          >
+          <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
             {([canSubmit, isSubmitting]) => (
               <button
                 type="submit"
                 disabled={!canSubmit || isSubmitting}
                 className="mt-2 flex items-center justify-center gap-2 py-4 px-16 text-xl border-2 border-(--primary-color) bg-(--primary-color) text-(--bg-color) rounded-full shadow-[0_0_25px_0px_var(--primary-color)] hover:shadow-[0_0_25px_10px_var(--primary-color)] hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Let's Talk{" "}
-                <i className="fa-solid fa-paper-plane animate-[bounce_2s_linear_infinite]"></i>
+                Let's Talk <Send className="w-5 h-5 animate-[bounce_2s_linear_infinite]" />
               </button>
             )}
           </form.Subscribe>
@@ -152,6 +139,4 @@ const Contact = ({}: ContactProps) => {
       </main>
     </motion.section>
   );
-};
-
-export default Contact;
+}

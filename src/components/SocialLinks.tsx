@@ -1,27 +1,28 @@
-import type { JSX } from "react";
-
-type SocialLinksProps = {};
+import type React from "react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 type Link = {
   title: string;
   url: string;
-  icon: JSX.Element;
+  Icon: React.ReactElement;
 };
 
-const SocialLinks = ({}: SocialLinksProps) => {
-  const socialLinks: Link[] = [
-    {
-      title: "GitHub Profile",
-      url: "https://github.com/EladReuveny",
-      icon: <i className="fa-brands fa-github"></i>,
-    },
-    {
-      title: "LinkedIn Profile",
-      url: "https://www.linkedin.com/in/eladreuveny/",
-      icon: <i className="fa-brands fa-linkedin"></i>,
-    },
-  ];
+const socialLinks: Link[] = [
+  {
+    title: "GitHub Profile",
+    url: "https://github.com/EladReuveny",
+    Icon: <FaGithub className="size-8" />,
+  },
+  {
+    title: "LinkedIn Profile",
+    url: "https://www.linkedin.com/in/eladreuveny/",
+    Icon: <FaLinkedinIn className="size-8" />,
+  },
+];
 
+type SocialLinksProps = {};
+
+const SocialLinks = ({}: SocialLinksProps) => {
   return (
     <div className="flex justify-center items-center gap-3 mb-3 text-(--primary-color)">
       {socialLinks.map((link, i) => (
@@ -32,7 +33,7 @@ const SocialLinks = ({}: SocialLinksProps) => {
           title={link.title}
           className="flex items-center justify-center w-14 h-14 border-2 border-(--primary-color) rounded-full text-3xl hover:text-(--bg-color) hover:bg-(--primary-color) hover:-translate-y-1 hover:shadow-[0_0_25px_0px_var(--primary-color)]"
         >
-          {link.icon}
+          {link.Icon}
         </a>
       ))}
     </div>

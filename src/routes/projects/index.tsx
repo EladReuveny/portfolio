@@ -1,122 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { FolderOpen } from "lucide-react";
 import { motion } from "motion/react";
-import ProjectCard from "../components/ProjectCard";
-import type { Project } from "../types/Project";
+import ProjectCard from "../../components/ProjectCard";
+import type { Project } from "../../types/Project";
 
 const projects: Project[] = [
   {
     id: 1,
-    title: "Intellectify - Full Stack Social Media Platform",
-    description:
-      "Intellectify is a scalable full-stack knowledge-sharing platform built using a microservices architecture, enabling users to read, write, and explore knowledge across various topics.",
-    technologies: {
-      frontend: [
-        {
-          name: "React",
-          logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg"
-              alt="React"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "TypeScript",
-          logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg"
-              alt="TypeScript"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "TanStack Query",
-          logo: (
-            <img
-              src="https://raw.githubusercontent.com/bestofjs/bestofjs/master/apps/web/public/logos/react-query.svg"
-              alt="TanStack Query"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "Tailwind CSS",
-          logo: (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 128 128"
-              className={`w-20 h-12 fill-(--text-color)`}
-            >
-              <path
-                d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64zm0 0"
-                fill="#38bdf8"
-              />
-            </svg>
-          ),
-        },
-      ],
-      backend: [
-        {
-          name: "NestJS",
-          logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg"
-              alt="NestJS"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "PostgreSQL",
-          logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg"
-              alt="PostgreSQL"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "Docker",
-          logo: (
-            <img
-              src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg"
-              alt="Docker"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "JWT",
-          logo: (
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/jwt-3.svg"
-              alt="JWT"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "RabbitMQ",
-          logo: (
-            <img
-              src="https://www.rabbitmq.com/assets/files/rabbitmq-logo-e91cacd38fcef5219149bc5cfa10b384.svg"
-              alt="RabbitMQ"
-              className="w-12 h-12"
-            />
-          ),
-        },
-      ],
-    },
-    sourceCode: {
-      frontend: "https://github.com/EladReuveny/intellectify",
-      backend: "https://github.com/EladReuveny/intellectify",
-    },
-  },
-
-  {
-    id: 2,
     title: "Electronics - E-Commerce Platform",
     description:
       "An advanced full-stack e-commerce application for electronics, built with a modern tech stack focused on performance, scalability, and a smooth user experience.",
@@ -125,20 +15,16 @@ const projects: Project[] = [
         {
           name: "React",
           logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg"
-              alt="React"
-              className="w-12 h-12"
-            />
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="size-12" />
           ),
         },
         {
           name: "TypeScript",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg"
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/typescript.svg"
               alt="TypeScript"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -146,9 +32,9 @@ const projects: Project[] = [
           name: "TanStack Query",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/bestofjs/bestofjs/master/apps/web/public/logos/react-query.svg"
+              src="https://tanstack.com/images/logos/logo-color-600.png"
               alt="TanStack Query"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -158,7 +44,7 @@ const projects: Project[] = [
             <img
               src="https://raw.githubusercontent.com/devicons/devicon/master/icons/zustand/zustand-original.svg"
               alt="Zustand"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -185,7 +71,7 @@ const projects: Project[] = [
             <img
               src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg"
               alt="NestJS"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -193,9 +79,9 @@ const projects: Project[] = [
           name: "PostgreSQL",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg"
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgres.svg"
               alt="PostgreSQL"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -203,9 +89,9 @@ const projects: Project[] = [
           name: "Redis",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original-wordmark.svg"
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/redis.svg"
               alt="Redis"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -213,9 +99,9 @@ const projects: Project[] = [
           name: "Docker",
           logo: (
             <img
-              src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg"
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg"
               alt="Docker"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -225,7 +111,17 @@ const projects: Project[] = [
             <img
               src="https://cdn.worldvectorlogo.com/logos/jwt-3.svg"
               alt="JWT"
-              className="w-12 h-12"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "Stripe",
+          logo: (
+            <img
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/stripe.svg"
+              alt="Stripe"
+              className="size-12"
             />
           ),
         },
@@ -239,29 +135,35 @@ const projects: Project[] = [
   },
 
   {
-    id: 3,
-    title: "Football API Manager",
+    id: 2,
+    title: "Intellectify - Social Media Platform",
     description:
-      "A full-stack web application that enables users to manage and visualize football team and player data through a secure JWT-based authentication system, RESTful API, and interactive interface.",
+      "Intellectify is a scalable full-stack knowledge-sharing platform built using a microservices architecture, enabling users to read, write, and explore knowledge across various topics.",
     technologies: {
       frontend: [
         {
           name: "React",
           logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg"
-              alt="React"
-              className="w-12 h-12"
-            />
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="size-12" />
           ),
         },
         {
           name: "TypeScript",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg"
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/typescript.svg"
               alt="TypeScript"
-              className="w-12 h-12"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "TanStack Query",
+          logo: (
+            <img
+              src="https://tanstack.com/images/logos/logo-color-600.png"
+              alt="TanStack Query"
+              className="size-12"
             />
           ),
         },
@@ -288,7 +190,7 @@ const projects: Project[] = [
             <img
               src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg"
               alt="NestJS"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -296,19 +198,9 @@ const projects: Project[] = [
           name: "PostgreSQL",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg"
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgres.svg"
               alt="PostgreSQL"
-              className="w-12 h-12"
-            />
-          ),
-        },
-        {
-          name: "Redis",
-          logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original-wordmark.svg"
-              alt="Redis"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -316,9 +208,9 @@ const projects: Project[] = [
           name: "Docker",
           logo: (
             <img
-              src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg"
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg"
               alt="Docker"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -328,7 +220,115 @@ const projects: Project[] = [
             <img
               src="https://cdn.worldvectorlogo.com/logos/jwt-3.svg"
               alt="JWT"
-              className="w-12 h-12"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "RabbitMQ",
+          logo: (
+            <img
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/rabbitmq.svg"
+              alt="RabbitMQ"
+              className="size-12"
+            />
+          ),
+        },
+      ],
+    },
+    sourceCode: {
+      frontend: "https://github.com/EladReuveny/intellectify",
+      backend: "https://github.com/EladReuveny/intellectify",
+    },
+  },
+
+  {
+    id: 3,
+    title: "Football API Manager",
+    description:
+      "A full-stack web application that enables users to manage and visualize football team and player data through a secure JWT-based authentication system, RESTful API, and interactive interface.",
+    technologies: {
+      frontend: [
+        {
+          name: "React",
+          logo: (
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="size-12" />
+          ),
+        },
+        {
+          name: "TypeScript",
+          logo: (
+            <img
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/typescript.svg"
+              alt="TypeScript"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "Tailwind CSS",
+          logo: (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 128 128"
+              className={`w-20 h-12 fill-(--text-color)`}
+            >
+              <path
+                d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64zm0 0"
+                fill="#38bdf8"
+              />
+            </svg>
+          ),
+        },
+      ],
+      backend: [
+        {
+          name: "NestJS",
+          logo: (
+            <img
+              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg"
+              alt="NestJS"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "PostgreSQL",
+          logo: (
+            <img
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgres.svg"
+              alt="PostgreSQL"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "Redis",
+          logo: (
+            <img
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/redis.svg"
+              alt="Redis"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "Docker",
+          logo: (
+            <img
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg"
+              alt="Docker"
+              className="size-12"
+            />
+          ),
+        },
+        {
+          name: "JWT",
+          logo: (
+            <img
+              src="https://cdn.worldvectorlogo.com/logos/jwt-3.svg"
+              alt="JWT"
+              className="size-12"
             />
           ),
         },
@@ -343,7 +343,7 @@ const projects: Project[] = [
 
   {
     id: 4,
-    title: "Art Talks - Full Stack Real-Time Art Platform",
+    title: "Art Talks - Real-Time Art Galley and Chat",
     description:
       "Art Talks is a full-stack real-time art platform that combines a visual art gallery with a live discussion forum. The app allows art enthusiasts to share artwork and have interactive conversations in real time.",
     technologies: {
@@ -351,20 +351,16 @@ const projects: Project[] = [
         {
           name: "React",
           logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg"
-              alt="React"
-              className="w-12 h-12"
-            />
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="size-12" />
           ),
         },
         {
           name: "TypeScript",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg"
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/typescript.svg"
               alt="TypeScript"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -372,9 +368,9 @@ const projects: Project[] = [
           name: "TanStack Query",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/bestofjs/bestofjs/master/apps/web/public/logos/react-query.svg"
+              src="https://tanstack.com/images/logos/logo-color-600.png"
               alt="TanStack Query"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -399,7 +395,7 @@ const projects: Project[] = [
             <img
               src="https://cdn.worldvectorlogo.com/logos/socket-io.svg"
               alt="Socket.io"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -411,7 +407,7 @@ const projects: Project[] = [
             <img
               src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg"
               alt="NestJS"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -419,9 +415,9 @@ const projects: Project[] = [
           name: "PostgreSQL",
           logo: (
             <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg"
+              src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/postgres.svg"
               alt="PostgreSQL"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -431,7 +427,7 @@ const projects: Project[] = [
             <img
               src="https://cdn.worldvectorlogo.com/logos/socket-io.svg"
               alt="Socket.io"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -439,9 +435,9 @@ const projects: Project[] = [
           name: "Docker",
           logo: (
             <img
-              src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg"
+              src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/docker.svg"
               alt="Docker"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -456,18 +452,14 @@ const projects: Project[] = [
 
   {
     id: 5,
-    title: "Assembly Project",
+    title: "Custom Assembler/Compiler",
     description: "Converts assembly code to machine code using C language.",
     technologies: {
       backend: [
         {
           name: "C",
           logo: (
-            <img
-              src="https://cdn.worldvectorlogo.com/logos/c-1.svg"
-              alt="C"
-              className="w-12 h-12"
-            />
+            <img src="https://cdn.worldvectorlogo.com/logos/c-1.svg" alt="C" className="size-12" />
           ),
         },
       ],
@@ -480,17 +472,13 @@ const projects: Project[] = [
   {
     id: 6,
     title: "Pokémon Search App",
-    description: "Search Pokémons and their evolutions by ID or name.",
+    description: "Search pokémons and their evolutions by ID or name.",
     technologies: {
       frontend: [
         {
           name: "React",
           logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg"
-              alt="React"
-              className="w-12 h-12"
-            />
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="size-12" />
           ),
         },
       ],
@@ -504,18 +492,13 @@ const projects: Project[] = [
   {
     id: 7,
     title: "TicTacToe",
-    description:
-      "TicTacToe game supports both singleplayer (against A.I.) and multiplayer modes.",
+    description: "TicTacToe game supports both singleplayer (against A.I.) and multiplayer modes.",
     technologies: {
       frontend: [
         {
           name: "React",
           logo: (
-            <img
-              src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg"
-              alt="React"
-              className="w-12 h-12"
-            />
+            <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="size-12" />
           ),
         },
       ],
@@ -529,8 +512,7 @@ const projects: Project[] = [
   {
     id: 8,
     title: "Restaurant Menu Manager",
-    description:
-      "Manage and interact with a restaurant menu using Java and JavaFX.",
+    description: "Manage and interact with a restaurant menu using Java and JavaFX.",
     technologies: {
       backend: [
         {
@@ -539,7 +521,7 @@ const projects: Project[] = [
             <img
               src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg"
               alt="Java"
-              className="w-12 h-12"
+              className="size-12"
             />
           ),
         },
@@ -551,9 +533,11 @@ const projects: Project[] = [
   },
 ];
 
-type ProjectsProps = {};
+export const Route = createFileRoute("/projects/")({
+  component: ProjectsPage,
+});
 
-const Projects = ({}: ProjectsProps) => {
+function ProjectsPage() {
   return (
     <motion.section
       initial={{ opacity: 0, y: -20 }}
@@ -563,7 +547,7 @@ const Projects = ({}: ProjectsProps) => {
     >
       <header>
         <h1 className="text-4xl font-bold text-center py-2 border-y-2 border-(--primary-color)">
-          <i className="fa-solid fa-folder-open mr-2"></i> Projects
+          <FolderOpen className="inline size-8 mr-2" /> Projects
         </h1>
       </header>
 
@@ -590,6 +574,4 @@ const Projects = ({}: ProjectsProps) => {
       </main>
     </motion.section>
   );
-};
-
-export default Projects;
+}

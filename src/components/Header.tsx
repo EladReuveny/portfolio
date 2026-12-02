@@ -1,7 +1,30 @@
+import { Menu, Moon, Palette, Settings, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import useTheme from "../hooks/useTheme";
+import { Link, type LinkProps } from "@tanstack/react-router";
+import { useThemeStore } from "../store/theme.store";
 import Logo from "./Logo";
+
+const navLinks: {
+  path: LinkProps["to"];
+  label: string;
+}[] = [
+  {
+    path: "/about",
+    label: "About",
+  },
+  {
+    path: "/projects",
+    label: "Projects",
+  },
+  {
+    path: "/services",
+    label: "Services",
+  },
+  {
+    path: "/contact",
+    label: "Contact",
+  },
+];
 
 type HeaderProps = {};
 
@@ -11,35 +34,11 @@ const Header = ({}: HeaderProps) => {
     return localStorage.getItem("customColor") || "hsl(261, 100%, 61%)";
   });
 
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useThemeStore();
 
-  const location = useLocation();
-
-  useEffect(() => {
+  const handleLinkClick = () => {
     setIsMenuOpen(false);
-  }, [location]);
-
-  const navLinks: {
-    path: string;
-    label: string;
-  }[] = [
-    {
-      path: "/about",
-      label: "About",
-    },
-    {
-      path: "/projects",
-      label: "Projects",
-    },
-    {
-      path: "/services",
-      label: "Services",
-    },
-    {
-      path: "/contact",
-      label: "Contact",
-    },
-  ];
+  };
 
   const preferencesDialog = useRef<HTMLDialogElement | null>(null);
 
@@ -74,41 +73,34 @@ const Header = ({}: HeaderProps) => {
         <ul className="hidden md:flex items-center gap-10 text-xl text-(--text-color)/60">
           {navLinks.map((link, i) => (
             <li key={`desktop-nav-link-${i}`}>
-              <NavLink
+              <Link
                 to={link.path}
-                className={({ isActive }) =>
-                  `${
-                    isActive
-                      ? "text-(--primary-color) font-bold underline decoration-(--primary-color) decoration-2 underline-offset-6"
-                      : "hover:text-(--text-color)"
-                  }`
-                }
+                onClick={handleLinkClick}
+                className="hover:text-(--text-color)"
+                activeProps={{
+                  className:
+                    "text-(--primary-color) font-bold underline decoration-(--primary-color) decoration-2 underline-offset-6",
+                }}
               >
                 {link.label}
-              </NavLink>
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="hidden md:flex items-center gap-3 text-xl">
           {theme === "dark" ? (
-            <i
-              className="fa-solid fa-sun cursor-pointer hover:-translate-y-0.5 hover:text-yellow-200"
-              title="Light Mode"
-              onClick={() => toggleTheme("light")}
-            ></i>
+            <button type="button" title="Light Mode" onClick={() => toggleTheme("light")}>
+              <Sun className="cursor-pointer hover:-translate-y-0.5 hover:text-yellow-200" />
+            </button>
           ) : (
-            <i
-              className="fa-solid fa-moon cursor-pointer hover:-translate-y-0.5 hover:text-teal-400"
-              title="Dark Mode"
-              onClick={() => toggleTheme("dark")}
-            ></i>
+            <button type="button" title="Dark Mode" onClick={() => toggleTheme("dark")}>
+              <Moon className="cursor-pointer hover:-translate-y-0.5 hover:text-teal-400" />
+            </button>
           )}
-          <i
-            title="Preferences"
-            onClick={openPreferences}
-            className="fa-solid fa-gear cursor-pointer hover:brightness-90 hover:-translate-y-0.5"
-          ></i>
+          <button type="button" title="Preferences" onClick={openPreferences}>
+            <Settings className="cursor-pointer hover:brightness-90 hover:-translate-y-0.5" />
+          </button>
         </div>
 
         <button
@@ -117,53 +109,44 @@ const Header = ({}: HeaderProps) => {
           onClick={toggleMenu}
           title={`${isMenuOpen ? "Close" : "Open"} Menu`}
         >
-          <i className={`fa-solid ${isMenuOpen ? "fa-xmark" : "fa-bars"}`}></i>
+          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
 
         {/* Mobile Navigation */}
         <ul
           className={`md:hidden fixed top-[60px] left-0 z-1 flex flex-col items-center gap-5 w-screen
              text-2xl text-(--text-color)/60 bg-(--bg-color) overflow-y-auto py-4
-            ${
-              isMenuOpen ? "h-[calc(100vh-60px)] opacity-100" : "h-0 opacity-0"
-            }`}
+            ${isMenuOpen ? "h-[calc(100vh-60px)] opacity-100" : "h-0 opacity-0"}`}
         >
           {navLinks.map((link, i) => (
             <li key={`mobile-nav-link-${i}`}>
-              <NavLink
+              <Link
                 to={link.path}
-                className={({ isActive }) =>
-                  `${
-                    isActive
-                      ? "text-(--primary-color) font-bold underline decoration-(--primary-color) decoration-2 underline-offset-6"
-                      : "hover:text-(--text-color)"
-                  }`
-                }
+                onClick={handleLinkClick}
+                className="hover:text-(--text-color)"
+                activeProps={{
+                  className:
+                    "text-(--primary-color) font-bold underline decoration-(--primary-color) decoration-2 underline-offset-6",
+                }}
               >
                 {link.label}
-              </NavLink>
+              </Link>
             </li>
           ))}
 
           <div className="flex items-center gap-4 mt-2">
             {theme === "dark" ? (
-              <i
-                className="fa-solid fa-sun cursor-pointer hover:-translate-y-0.5 hover:text-yellow-200"
-                title="Light Mode"
-                onClick={() => toggleTheme("light")}
-              ></i>
+              <button type="button" title="Light Mode" onClick={() => toggleTheme("light")}>
+                <Sun className="cursor-pointer hover:-translate-y-0.5 hover:text-yellow-200" />
+              </button>
             ) : (
-              <i
-                className="fa-solid fa-moon cursor-pointer hover:-translate-y-0.5 hover:text-teal-400"
-                title="Dark Mode"
-                onClick={() => toggleTheme("dark")}
-              ></i>
+              <button type="button" title="Dark Mode" onClick={() => toggleTheme("dark")}>
+                <Moon className="cursor-pointer hover:-translate-y-0.5 hover:text-teal-400" />
+              </button>
             )}
-            <i
-              title="Preferences"
-              onClick={openPreferences}
-              className="fa-solid fa-gear cursor-pointer hover:brightness-90 hover:-translate-y-0.5"
-            ></i>
+            <button type="button" title="Preferences" onClick={openPreferences}>
+              <Settings className="cursor-pointer hover:brightness-90 hover:-translate-y-0.5" />
+            </button>
           </div>
         </ul>
       </nav>
@@ -174,17 +157,15 @@ const Header = ({}: HeaderProps) => {
       >
         <button
           type="button"
+          title="Close"
+          onClick={closePreferences}
           className="absolute top-0 right-0 bg-(--bg-color) text-(--text-color) rounded-full w-6 h-6 hover:brightness-90"
         >
-          <i
-            title="Close"
-            onClick={closePreferences}
-            className="fa-solid fa-xmark"
-          ></i>
+          <X className="w-4 h-4" />
         </button>
 
         <h2 className="text-3xl font-bold flex items-center justify-center gap-2 mb-3">
-          <i className="fa-solid fa-palette"></i> Preferences
+          <Palette className="w-6 h-6" /> Preferences
         </h2>
         <div className="flex items-center gap-2 text-lg">
           <p>Choose a custom color: </p>

@@ -1,24 +1,35 @@
 @import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
 
+@theme {
+  --color-bg: var(--bg-color);
+  --color-text: var(--text-color);
+  --primary-color: var(--primary-color);
+}
+
 :root {
   --bg-color: hsl(220, 10%, 5%);
   --text-color: hsl(0, 0%, 100%);
   --primary-color: hsl(261, 100%, 61%);
 }
+
 ::-webkit-scrollbar-thumb {
   background-color: var(--primary-color);
   border-radius: 10px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background-color: var(--text-color);
 }
+
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background-color: var(--bg-color);
 }
+
 ::selection {
   background-color: var(--text-color);
   color: var(--primary-color);
